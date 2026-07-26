@@ -1,5 +1,5 @@
-const http = require('http');
-const socketIo = require('socket.io');
+import http from 'http';
+import socketIo from 'socket.io';
 
 const server = http.createServer();
 const io = socketIo(server, { cors: { origin: '*' } });

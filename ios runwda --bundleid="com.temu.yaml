@@ -1,0 +1,79 @@
+ios runwda --bundleid="com.temu.WebDriverAgentRunner" --testrunnerbundleid="com.temu.WebDriverAgentRunner.xctrunner" --xctestconfig="WebDriverAgentRunner.xctest"
+
+
+
+ios runwda --bundleid="com.einnovation.autotest.samren" --testrunnerbundleid="com.einnovation.autotest.samren.xctrunner" --xctestconfig="TMAutoTestRunner.xctest"
+
+ios runwda --bundleid="com.temu.IntegrationApp" --testrunnerbundleid="com.temu.WebDriverAgentRunner.xctrunner" --xctestconfig="WebDriverAgentRunner.xctest"
+
+ios runwda --bundleid="com.temu.IntegrationTests" --testrunnerbundleid="com.temu.WebDriverAgentRunner.xctrunner" --xctestconfig="WebDriverAgentRunner.xctest"
+
+ios runwda --bundleid="com.temu.WebDriverAgentRunner.xctrunner" --testrunnerbundleid="com.temu.WebDriverAgentRunner.xctrunner" --xctestconfig="WebDriverAgentRunner.xctest"
+
+xcodebuild test-without-building \
+  -xctestrun /Users/sunxg/Library/Developer/Xcode/DerivedData/WebDriverAgent-eblodwhieuhxhigmqfgdmjbicibb/Build/Products/WebDriverAgentRunner_iphonesimulator26.5-arm64.xctestrun \
+  -destination "platform=iOS Simulator,name=iPhone 17 Pro"
+
+
+xcrun devicectl device process launch --device=00008150-001241D83480401C com.temu.WebDriverAgentRunner.xctrunner
+xcrun devicectl --device=00008150-001241D83480401C process launch  com.temu.WebDriverAgentRunner.xctrunner
+devicectl device process launch --device 00008150-001241D83480401C com.temu.WebDriverAgentRunner
+
+codesign -dv --verbose=4  2>&1 | grep TeamIdentifier
+
+xcrun simctl list devices
+
+xcrun simctl device process launch --device=CDC3A10D-B454-4C69-97C6-797B5F79DA41 com.facebook.WebDriverAgentRunner.xctrunner
+
+
+xcrun simctl device process launch --device=CDC3A10D-B454-4C69-97C6-797B5F79DA41 com.apple.WebDriverAgentRunner.xctrunner
+
+xcrun simctl launch CDC3A10D-B454-4C69-97C6-797B5F79DA41 com.facebook.WebDriverAgentRunner.xctrunner
+
+
+xcodebuild test-without-building \
+  -xctestrun /Users/sunxg/Library/Developer/Xcode/DerivedData/WebDriverAgent-eblodwhieuhxhigmqfgdmjbicibb/Build/Products/WebDriverAgentRunner_iphonesimulator26.5-arm64.xctestrun \
+  -destination "platform=iOS Simulator,name=iPhone 17 Pro"
+
+
+xcodebuild -project /Users/sunxg/github/WebDriverAgent/WebDriverAgent.xcodeproj \
+ -scheme WebDriverAgentRunner \
+ -destination 'platform=iOS Simulator,name=iPhone 17 Pro' \
+ test
+
+ xcodebuild test-without-building \
+  -xctestrun /Users/sunxg/Library/Developer/Xcode/DerivedData/WebDriverAgent-eblodwhieuhxhigmqfgdmjbicibb/Build/Products/WebDriverAgentRunner_iphoneos26.5-arm64.xctestrun \
+  -destination "platform=iOS Simulator,name=iPhone 17 Pro"
+
+xcrun simctl install booted /Users/sunxg/Library/Developer/Xcode/DerivedData/WebDriverAgent-eblodwhieuhxhigmqfgdmjbicibb/Build/Products/Debug-iphonesimulator/WebDriverAgentRunner-Runner.app
+
+
+
+  xcodebuild test-without-building \
+  -xctestrun /Users/sunxg/Library/Developer/Xcode/DerivedData/WebDriverAgent-eblodwhieuhxhigmqfgdmjbicibb/Build/Products/WebDriverAgentRunner_iphonesimulator26.5-arm64.xctestrun  \
+  -destination "platform=iOS Simulator,name=iPhone 17 Pro"
+
+
+
+xcodebuild -project /Users/sunxg/github/WebDriverAgent/WebDriverAgent.xcodeproj -scheme WebDriverAgentRunner -destination "platform=iOS Simulator,name=iPhone 17 Pro" test
+
+
+appium server --config /Users/sunxg/Downloads/appium-config.json --use-plugins=device-farm
+
+appium driver run xcuitest build-wda -- --sdk=26.5 --name="iPhone 17 Pro"
+
+SIMCTL_CHILD_USE_PORT=8080 xcrun simctl launch CDC3A10D-B454-4C69-97C6-797B5F79DA41 com.facebook.WebDriverAgentRunner.xctrunner
+SIMCTL_CHILD_USE_PORT=8080  xcrun simctl launch --console CDC3A10D-B454-4C69-97C6-797B5F79DA41 com.facebook.WebDriverAgentRunner.xctrunner
+
+xcrun simctl launch --wait-for-debugger CDC3A10D-B454-4C69-97C6-797B5F79DA41 com.facebook.WebDriverAgentRunner.xctrunner
+
+xcrun simctl launch CDC3A10D-B454-4C69-97C6-797B5F79DA41 com.facebook.WebDriverAgentRunner.xctrunner --port=8080
+
+xcodebuild -project /Users/sunxg/github/WebDriverAgent/WebDriverAgent.xcodeproj -scheme WebDriverAgentRunner -destination 'id=00008150-001241D83480401C' DEVELOPMENT_TEAM="SAA2P77873" -allowProvisioningUpdates test
+
+xcrun devicectl device install app --device 00008150-001241D83480401C /Users/sunxg/Downloads/WebDriverAgentRunner-Runner1.ipa
+
+security find-identity -v -p codesigning
+codesign -s "Apple Development: xsuns@qq.com (U3V2W9AVBA)" /Users/sunxg/Downloads/WebDriverAgentRunner-Runner.app
+codesign -s "Apple Development: xsuns@qq.com (U3V2W9AVBA)" /Users/sunxg/Downloads/WebDriverAgentRunner-Runner.app/PlugIns/WebDriverAgentRunnerUITests.xctest
+codesign -v /Users/sunxg/Downloads/WebDriverAgentRunner-Runner.app

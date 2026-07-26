@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <title>跨节点服务调用 (B 电脑)</title>
+    <script src="https://cdn.socket.io/4.8.3/socket.io.min.js"></script>
+  </head>
+  <body>
+    <h2>正在请求内网隔离的 A 电脑服务...</h2>
+    <button onclick="requestSystemInfo()">获取 A 电脑系统信息</button>
+    <button onclick="sendDataToA()">向 A 电脑发送数据</button>
+
+    <pre
+      id="output"
+      style="background: #282c34; color: #abb2bf; padding: 15px; border-radius: 5px"
+    ></pre>
+
+    <script>
+      // 连接到中转服务器 O
+      // const SERVER_O_URL = 'https://127.0.0.1:25836';
+      // const SERVER_O_URL = 'http://director-server.testing.srv.ddns.temu.team';
+      const SERVER_O_URL = 'http://qa.testdev.ltd';
+      const socket = io(SERVER_O_URL, {
+        rejectUnauthorized: false, // 仅用于自签名证书
+        transports: ['polling', 'websocket'], // 可选，优先使用 WebSocket
+        upgrade: true, // 禁用自动升级到 WebSocket
+        autoConnect: true,
+        // path: '/api/socket.io',
+        path: '/e2e/api/socket.io',
+        extraHeaders: {
+          'x-canary-staging': 'staging',
+          'gateway-service-group': 'director-server-us-tusm1-staging',
+        },
+      });
+
+      function log(msg) {
+        document.getElementById('output').innerText = JSON.stringify(msg, null, 2);
+      }
+
+      async function requestSystemInfo() {
+        log('正在通过服务器 O 路由请求到 A 电脑...');
+
+        try {
+          // 发起 RPC 调用：告诉服务器 O，我要调用 target: 'computer-A'，执行 getSystemInfo
+          const response = await socket.emitWithAck('call_remote_service', {
+            target: 'computer-A',
+            action: 'getSystemInfo',
+            data: {},
+          });
+
+          log(response);
+        } catch (err) {
+          log({ error: '网络请求失败' });
+        }
+      }
+
+      async function sendDataToA() {
+        const response = await socket.emitWithAck('call_remote_service', {
+          target: 'computer-A',
+          action: 'processData',
+          data: { text: 'Hello from B!' },
+        });
+        log(response);
+      }
+    </script>
+  </body>
+</html>

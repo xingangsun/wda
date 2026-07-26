@@ -1,13 +1,26 @@
-const SimplePeer = require('simple-peer');
-const wrtc = require('@roamhq/wrtc');
-const io = require('socket.io-client');
-const http = require('http');
+import SimplePeer from 'simple-peer';
+import wrtc from '@roamhq/wrtc';
+import io from 'socket.io-client';
+import http from 'http';
 
 // 配置信令服务器地址（替换为实际IP）
-const SIGNALING_SERVER = 'http://127.0.0.1:3000';
+// const SIGNALING_SERVER = 'https://127.0.0.1:25836/signaling';
+const SIGNALING_SERVER = 'http://director-server.testing.srv.ddns.temu.team/signaling';
+// const SIGNALING_SERVER = 'http://127.0.0.1:3000';
 
 // 连接到信令服务器
-const socket = io(SIGNALING_SERVER);
+const socket = io(SIGNALING_SERVER, {
+  rejectUnauthorized: false, // 仅用于自签名证书
+  transports: ['polling'], // 可选，优先使用 WebSocket
+  upgrade: false, // 禁用自动升级到 WebSocket
+  autoConnect: true,
+  path: '/api/socket.io',
+  // path: '/e2e/api/socket.io',
+  extraHeaders: {
+    'x-canary-staging': 'staging',
+    'gateway-service-group': 'director-server-us-tusm1-staging',
+  },
+});
 
 // 创建 Peer（非发起方）
 const peer = new SimplePeer({
@@ -86,4 +99,10 @@ peer.on('data', (data) => {
 
 peer.on('error', (err) => {
   console.error('[Server] Peer error:', err);
+});
+
+socket.on('connect_error', (err) => {
+  console.error('[Server] 连接错误:', err.message);
+  // 打印更多细节
+  console.error('完整错误:', err);
 });

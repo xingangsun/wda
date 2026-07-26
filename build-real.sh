@@ -6,7 +6,7 @@ SCHEME=WebDriverAgentRunner
 ZIP_PKG_NAME="WebDriverAgentRunner-Runner.zip"
 
 xcodebuild clean build-for-testing \
-  -project /Users/sunxg/projects/WebDriverAgent/WebDriverAgent.xcodeproj \
+  -project /Users/sunxg/github/WebDriverAgent/WebDriverAgent.xcodeproj \
   -derivedDataPath $DERIVED_DATA_PATH \
   -scheme $SCHEME \
   -destination "generic/platform=iOS" \
@@ -38,4 +38,4 @@ unzip -o $ZIP_PKG_NAME
 
 sh ./sign_and_package.sh
 
-xcrun devicectl device install app --device 00008150-001241D83480401C /Users/sunxg/projects/wda/WebDriverAgentRunner-Runner.ipa
+xcrun devicectl device install app --device 00008150-001241D83480401C /Users/sunxg/github/wda/WebDriverAgentRunner-Runner.ipa
