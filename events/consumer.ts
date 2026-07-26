@@ -20,10 +20,10 @@ async function requestSystemInfo() {
 
   try {
     // 发起 RPC 调用：告诉服务器 O，我要调用 target: 'computer-A'，执行 getSystemInfo
-    const response = await socket.emitWithAck('call_remote_service', {
-      target: 'computer-A',
+    const response = await socket.emitWithAck('service_call_remote', {
+      providerId: 'computer-A',
       action: 'getSystemInfo',
-      data: {},
+      payload: {},
     });
 
     console.log(response);
@@ -35,17 +35,18 @@ async function requestSystemInfo() {
 socket.on('connect', async () => {
   console.log('已连接到服务器 O，正在注册服务...', socket.io.engine.transport.name);
   // 注册自己为 'computer-B'
-  const response = await socket.emitWithAck('register_provider', { providerId: 'computer-B' });
+  const response = await socket.emitWithAck('provider_online', { providerId: 'computer-B' });
   console.log('注册结果:', response);
 
   requestSystemInfo();
+  sendDataToA();
 });
 
 async function sendDataToA() {
-  const response = await socket.emitWithAck('call_remote_service', {
-    target: 'computer-A',
+  const response = await socket.emitWithAck('service_call', {
+    providerId: 'computer-A',
     action: 'processData',
-    data: { text: 'Hello from B!' },
+    payload: { text: 'Hello from B!' },
   });
   console.log(response);
 }

@@ -31,7 +31,7 @@ socket.on('connect', async () => {
   console.log('已连接到服务器 O，正在注册服务...', socket.io.engine.transport.name);
 
   // 注册自己为 'computer-A'
-  const response = await socket.emitWithAck('register_provider', { providerId: 'computer-A' });
+  const response = await socket.emitWithAck('provider_online', { providerId: 'computer-A' });
   console.log('注册结果:', response);
 });
 
