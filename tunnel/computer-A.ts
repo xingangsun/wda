@@ -15,10 +15,10 @@ const socket = io(SERVER_O_URL, {
   },
 });
 
-socket.on('connect', () => {
+socket.on('connect', async () => {
   // 1. 连上 O 之后，注册自己的身份
-  socket.emit('provider_online', 'computer-A');
-  console.log('已连接服务器O，等待客户端接入...');
+  const res = await socket.emitWithAck('provider_online', { providerId: 'computer-A' });
+  console.log('已连接服务器O，等待客户端接入...', res);
 });
 
 // 2. 监听隧道建立成功的通知

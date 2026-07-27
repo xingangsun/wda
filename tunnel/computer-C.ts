@@ -15,14 +15,15 @@ const socket = io(SERVER_O_URL, {
   },
 });
 
-socket.on('connect', () => {
+socket.on('connect', async () => {
   console.log('连上中转服务器，请求连接电脑 A...');
   // 1. 请求和电脑 A 建立直接通信隧道
-  socket.emit('tunnel_request', 'computer-A');
+  const res = await socket.emitWithAck('tunnel_request', { providerId: 'computer-A' });
+  console.log('请求结果:', res);
 });
 
 socket.on('tunnel_error', (err) => {
-  console.error('连接失败:', err.message);
+  console.error('连接失败tunnel_error : ', err.message);
 });
 
 // 2. 隧道建立成功！
