@@ -50,3 +50,4 @@ xcodebuild clean build-for-testing \
   -scheme WebDriverAgentRunner \
   -destination "generic/platform=iOS" \
   CODE_SIGNING_ALLOWED=NO ARCHS=arm64
+

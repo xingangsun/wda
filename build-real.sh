@@ -38,4 +38,4 @@ unzip -o $ZIP_PKG_NAME
 
 sh ./sign_and_package.sh
 
-xcrun devicectl device install app --device 00008150-001241D83480401C /Users/sunxg/github/wda/WebDriverAgentRunner-Runner.ipa
+xcrun devicectl device install app --device 00008110-001825223E00401E /Users/sunxg/github/wda/WebDriverAgentRunner-Runner.ipa

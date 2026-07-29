@@ -77,3 +77,12 @@ security find-identity -v -p codesigning
 codesign -s "Apple Development: xsuns@qq.com (U3V2W9AVBA)" /Users/sunxg/Downloads/WebDriverAgentRunner-Runner.app
 codesign -s "Apple Development: xsuns@qq.com (U3V2W9AVBA)" /Users/sunxg/Downloads/WebDriverAgentRunner-Runner.app/PlugIns/WebDriverAgentRunnerUITests.xctest
 codesign -v /Users/sunxg/Downloads/WebDriverAgentRunner-Runner.app
+
+
+
+
+xcrun devicectl list devices
+
+
+
+xcrun devicectl device install app --device 9BA28F27-6CA3-55B0-8ADC-A07D49D67B6D /Users/sunxg/Downloads/WebDriverAgentRunner-Runner1.ipa

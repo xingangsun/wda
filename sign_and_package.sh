@@ -11,7 +11,7 @@ IPA_NAME="WebDriverAgentRunner-Runner.ipa"
 CERT_NAME="Apple Development: xsuns@qq.com (U3V2W9AVBA)" 
 
 # 4. 你的个人描述文件路径 (.mobileprovision)
-MOBILE_PROVISION="/Users/sunxg/Library/Developer/Xcode/UserData/Provisioning Profiles/d5d79cbb-f0bf-416d-b25d-3cb7f4cecc12.mobileprovision"              
+MOBILE_PROVISION="/Users/sunxg/Library/Developer/Xcode/UserData/Provisioning Profiles/3c60a781-69eb-49bb-9aaf-18885f77485d.mobileprovision"              
 # ============================================
 echo "🚀 开始执行 WDA 深度打包和签名流程..."
 
